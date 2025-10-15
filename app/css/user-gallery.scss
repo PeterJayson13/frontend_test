@@ -7,7 +7,20 @@
     grid-template-rows: auto;
     grid-gap: 16px;
 
-    @media screen and (max-width: 480px) {
+    > * { 
+    overflow-wrap: break-word; 
+    word-break: break-word; 
+    max-width: 100%;
+    min-width: 0;
+    }
+
+    @media screen and (max-width: 1024px) {
+      .user-card > .body + .info { margin-left: 12px; }
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media screen and (max-width: 768px) {
+      .user-card > .body + .info { margin-left: 12px; }
       grid-template-columns: 1fr;
     }
   }
