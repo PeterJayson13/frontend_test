@@ -1,14 +1,30 @@
+"use client";
 import Select from "react-select";
 
-const Controls = () => {
-  const fieldOptions = [
+type Option = { label: string; value: string };
+
+type ControlsProps = {
+  sortField: string;
+  sortDirection: string;
+  onFieldChange: (value: string) => void;
+  onDirectionChange: (value: string) => void;
+};
+
+const Controls = ({
+  sortField,
+  sortDirection,
+  onFieldChange,
+  onDirectionChange,
+}: ControlsProps) => {
+  const fieldOptions: Option[] = [
     { label: "Name", value: "name" },
     { label: "Company", value: "company" },
     { label: "Email", value: "email" },
   ];
-  const directionOptions = [
-    { label: "Ascending", value: "ascending" },
-    { label: "Descending", value: "descending" },
+
+  const directionOptions: Option[] = [
+    { label: "Ascending", value: "asc" },
+    { label: "Descending", value: "desc" },
   ];
 
   return (
@@ -17,7 +33,13 @@ const Controls = () => {
         <label htmlFor="sort-field" className="label">
           Sort Field
         </label>
-        <Select options={fieldOptions} inputId="sort-field" className="input" />
+        <Select
+          options={fieldOptions}
+          inputId="sort-field"
+          className="input"
+          value={fieldOptions.find((o) => o.value === sortField)}
+          onChange={(opt) => opt && onFieldChange(opt.value)}
+        />
       </div>
       <div className="form-group group">
         <label htmlFor="sort-direction" className="label">
@@ -27,6 +49,8 @@ const Controls = () => {
           options={directionOptions}
           inputId="sort-direction"
           className="input"
+          value={directionOptions.find((o) => o.value === sortDirection)}
+          onChange={(opt) => opt && onDirectionChange(opt.value)}
         />
       </div>
     </div>
