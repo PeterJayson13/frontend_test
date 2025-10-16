@@ -10,21 +10,17 @@ import {
 } from "react-icons/fa6";
 
 import Modal from "./modal";
-
 import { User } from "./types/user";
 
-export type GalleryProps = {
-  users: User[];
-};
+export type GalleryProps = { users: User[] };
+
 const Gallery = ({ users }: GalleryProps) => {
-  const [usersList, setUsersList] = useState(users);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleModalOpen = (id: number) => {
-    const user = usersList.find((item) => item.id === id) || null;
-
-    if(user) {
+    const user = users.find((u) => u.id === id) || null;
+    if (user) {
       setSelectedUser(user);
       setIsModalOpen(true);
     }
@@ -37,12 +33,16 @@ const Gallery = ({ users }: GalleryProps) => {
 
   return (
     <div className="user-gallery">
-      <h1 className="heading">Users</h1>
+      <div className="heading">
+        <h1 className="title">Users</h1>
+        {}
+      </div>
+
       <div className="items">
-        {usersList.map((user, index) => (
+        {users.map((user) => (
           <div
             className="item user-card"
-            key={index}
+            key={user.id}
             onClick={() => handleModalOpen(user.id)}
           >
             <div className="body">
@@ -59,6 +59,7 @@ const Gallery = ({ users }: GalleryProps) => {
             </div>
           </div>
         ))}
+
         <Modal isOpen={isModalOpen} onClose={handleModalClose}>
           <div className="user-panel">
             <div className="header">
@@ -89,11 +90,13 @@ const Gallery = ({ users }: GalleryProps) => {
                     />
                   </div>
                   <div className="name">
-                    {selectedUser.name} ({selectedUser.username})
+                    {selectedUser.name} [{selectedUser.username}]
                   </div>
                   <div className="field">
                     <FaLocationDot className="icon" />
-                    <div className="data">{`${selectedUser.address.street}, ${selectedUser.address.suite}, ${selectedUser.address.city}`}</div>
+                    <div className="data">
+                      {`${selectedUser.address.street}, ${selectedUser.address.suite}, ${selectedUser.address.city}`}
+                    </div>
                   </div>
                   <div className="field">
                     <FaPhone className="icon" />

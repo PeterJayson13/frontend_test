@@ -54,9 +54,8 @@ const Modal = ({
   if (isOpen) {
     return ReactDOM.createPortal(
       <FocusLock autoFocus={false}>
-        <div
-          className={wrapperClass}
-          aria-label="modal"
+        <div className={wrapperClass}
+        aria-label="modal"
           data-testid={dataTestId}
         >
           <div className="body" aria-modal role="dialog" tabIndex={-1}>
